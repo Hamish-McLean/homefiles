@@ -47,4 +47,14 @@ _: {
 
   # System
   "Mod+F1" = "cheatsheet-toggle";
+
+  # Buttons
+  "XF86AudioMute" = "spawn:wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
+  "XF86AudioLowerVolume" = "spawn:wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-";
+  "Ctrl+XF86AudioLowerVolume" = "spawn:wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.01-";
+  "XF86AudioRaiseVolume" = "spawn:wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+";
+  "Ctrl+XF86AudioRaiseVolume" = "spawn:wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.01+";
+  "XF86MonBrightnessDown" = "spawn:brightnessctl set 10%-";
+  "XF86MonBrightnessUp" = "spawn:brightnessctl set 10%+";
+  "XF86Tools" = "spawn:noctalia msg settings-toggle";
 }
