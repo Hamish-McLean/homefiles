@@ -4,6 +4,9 @@
   pkgs,
   ...
 }:
+let
+  floaxBin = "${pkgs.tmuxPlugins.tmux-floax}/share/tmux-plugins/tmux-floax/floax.tmux";
+in
 {
   options = {
     tmux.enable = lib.mkEnableOption "enables tmux";
@@ -22,11 +25,26 @@
       shortcut = "Space";
 
       plugins = with pkgs.tmuxPlugins; [
-        battery
+        # battery
         better-mouse-mode
         # catppuccin
-        cpu
+        # cpu
         # vim-tmux-navigator
+        # {
+        #   plugin = tmux-floax;
+        #   extraConfig = ''
+        #     # --- Floax Settings ---
+        #     set -g @floax-width '95%'
+        #     set -g @floax-height '95%'
+        #     set -g @floax-border-color 'green'
+        #
+        #     # Toggle General Terminal (Prefix + t)
+        #     bind-key t run-shell "bash ${floaxBin} '$SHELL'"
+        #
+        #     # Toggle Lazygit Popup (Prefix + g)
+        #     bind-key g run-shell "bash ${floaxBin} 'lazygit'"
+        #   '';
+        # }
         {
           plugin = resurrect;
           extraConfig = ''
@@ -62,6 +80,30 @@
         unbind %
         bind c new-window -c "#{pane_current_path}"
         bind r source-file ~/.config/tmux/tmux.conf \; display-message "Tmux config reloaded!"
+
+        set -g allow-passthrough on
+        # set -ga update-environment TERM
+        # set -ga update-environment TERM_PROGRAM
+
+        # Popups
+        set -g popup-border-lines rounded
+        bind-key g display-popup -E -w 95% -h 95% -d "#{pane_current_path}" "lazygit"
+        # bind-key y display-popup -E -w 95% -h 95% -d "#{pane_current_path}" "env -u TMUX yazi"
+        # bind-key t display-popup -E -w 95% -h 95% -d "#{pane_current_path}" "$SHELL"
+        bind-key t if-shell -F '#{==:#{window_name},popup-term}' {
+            kill-window
+        } {
+            display-popup -E -w 95% -h 95% -d "#{pane_current_path}" -T "popup-term" "$SHELL"
+        }
+        bind-key y if-shell -F '#{e|match:yazi:#{window_name}}' {
+            last-window
+        } {
+            if-shell 'tmux list-windows -F "#{window_name}" | grep -q "^yazi$"' {
+                select-window -t :yazi
+            } {
+                new-window -n "yazi" -c "#{pane_current_path}" "yazi"
+            }
+        }
 
         set -g allow-rename on
         set -g renumber-windows on
