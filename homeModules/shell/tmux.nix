@@ -73,6 +73,9 @@ in
       ];
 
       extraConfig = ''
+        set -g default-terminal "tmux-256color"
+        set -as terminal-features ",xterm-kitty:RGB"
+
         bind Space last-window
         bind | split-window -h -c "#{pane_current_path}"
         bind - split-window -v -c "#{pane_current_path}"
@@ -81,14 +84,23 @@ in
         bind c new-window -c "#{pane_current_path}"
         bind r source-file ~/.config/tmux/tmux.conf \; display-message "Tmux config reloaded!"
 
+        # Navigation (prefix + hjkl)
+        bind-key h select-pane -L
+        bind-key j select-pane -D
+        bind-key k select-pane -U
+        bind-key l select-pane -R
+
+        # Maximize pane
+        bind-key -r m resize-pane -Z
+
         set -g allow-passthrough on
         # set -ga update-environment TERM
         # set -ga update-environment TERM_PROGRAM
 
         # Popups
         set -g popup-border-lines rounded
-        bind-key g display-popup -E -w 95% -h 95% -d "#{pane_current_path}" "lazygit"
-        # bind-key y display-popup -E -w 95% -h 95% -d "#{pane_current_path}" "env -u TMUX yazi"
+        bind-key g display-popup -E -w 95% -h 95% -d "#{pane_current_path}" -T "lazygit" "lazygit"
+        bind-key y display-popup -E -w 95% -h 95% -d "#{pane_current_path}" "yazi"
         # bind-key t display-popup -E -w 95% -h 95% -d "#{pane_current_path}" "$SHELL"
         bind-key t if-shell -F '#{==:#{window_name},popup-term}' {
             kill-window
