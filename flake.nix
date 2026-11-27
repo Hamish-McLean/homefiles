@@ -12,6 +12,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Noctalia
+    luciole.url = "github:noctalia-dev/luciole";
+    noctalia.url = "github:noctalia-dev/noctalia-shell";
+    umbriel.url = "git+https://github.com/noctalia-dev/umbriel";
+
     # Packages
     catppuccin = {
       url = "github:catppuccin/nix/release-26.05";
@@ -56,7 +61,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
-    noctalia.url = "github:noctalia-dev/noctalia-shell";
     nvf.url = "github:notashelf/nvf";
     plasma-manager = {
       url = "github:nix-community/plasma-manager";
@@ -79,7 +83,6 @@
       url = "github:FedericoBruzzone/tgt";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    umbriel.url = "git+https://github.com/noctalia-dev/umbriel";
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";

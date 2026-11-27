@@ -6,6 +6,7 @@ _: {
     ./gnome.nix
     ./gtk.nix
     ./hyprland/hyprland.nix
+    ./luciole.nix
     ./mime-defaults.nix
     ./niri
     ./noctalia.nix

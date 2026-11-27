@@ -25,6 +25,7 @@ in
     gnome_config.enable = mkDefault false;
     gtk_config.enable = mkDefault true;
     hyprland.enable = mkDefault false;
+    luciole.enable = mkDefault true;
     mime-defaults.enable = mkDefault true;
     niri.enable = mkDefault true;
     noctalia.enable = mkDefault true;
