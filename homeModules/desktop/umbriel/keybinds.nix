@@ -1,16 +1,16 @@
 _: {
   # Apps
-  "Mod+Return" = "spawn:kitty";
-  "Mod+Shift+Return" = "spawn:firefox";
-  # "Mod+Space" = "spawn:walker";
+  "Mod+Return" = "spawn kitty";
+  "Mod+Shift+Return" = "spawn firefox";
+  # "Mod+Space" = "spawn walker";
 
   # Noctalia
-  "Mod" = "spawn:noctalia msg panel-toggle launcher";
-  "Mod+Ctrl+Alt+C" = "spawn:noctalia msg caffeine-toggle";
-  "Mod+Ctrl+Alt+L" = "spawn:noctalia msg session lock";
-  "Mod+Ctrl+Alt+S" = "spawn:noctalia msg settings-toggle";
-  "Mod+Escape" = "spawn:noctalia msg panel-toggle session";
-  "Mod+V" = "spawn:noctalia msg panel-toggle clipboard";
+  "Mod" = "spawn noctalia msg panel-toggle launcher";
+  "Mod+Ctrl+Alt+C" = "spawn noctalia msg caffeine-toggle";
+  "Mod+Ctrl+Alt+L" = "spawn noctalia msg session lock";
+  "Mod+Ctrl+Alt+S" = "spawn noctalia msg settings-toggle";
+  "Mod+Escape" = "spawn noctalia msg panel-toggle session";
+  "Mod+V" = "spawn noctalia msg panel-toggle clipboard";
 
   # Focus
   "Mod+Left" = "window-focus-or-output-left";
@@ -49,12 +49,12 @@ _: {
   "Mod+F1" = "cheatsheet-toggle";
 
   # Buttons
-  "XF86AudioMute" = "spawn:wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
-  "XF86AudioLowerVolume" = "spawn:wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-";
-  "Ctrl+XF86AudioLowerVolume" = "spawn:wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.01-";
-  "XF86AudioRaiseVolume" = "spawn:wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+";
-  "Ctrl+XF86AudioRaiseVolume" = "spawn:wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.01+";
-  "XF86MonBrightnessDown" = "spawn:brightnessctl set 10%-";
-  "XF86MonBrightnessUp" = "spawn:brightnessctl set 10%+";
-  "XF86Tools" = "spawn:noctalia msg settings-toggle";
+  "XF86AudioMute" = "spawn wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
+  "XF86AudioLowerVolume" = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-";
+  "Ctrl+XF86AudioLowerVolume" = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.01-";
+  "XF86AudioRaiseVolume" = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+";
+  "Ctrl+XF86AudioRaiseVolume" = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.01+";
+  "XF86MonBrightnessDown" = "spawn brightnessctl set 10%-";
+  "XF86MonBrightnessUp" = "spawn brightnessctl set 10%+";
+  "XF86Tools" = "spawn noctalia msg settings-toggle";
 }
