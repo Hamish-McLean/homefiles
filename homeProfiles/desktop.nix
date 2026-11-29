@@ -45,7 +45,7 @@ in
     spicetify.enable = mkDefault true;
     tailscale-gui.enable = mkDefault true;
     thunderbird.enable = mkDefault true;
-    vscodium.enable = mkDefault true;
+    vscodium.enable = mkDefault false;
     zathura.enable = mkDefault true;
     zed-editor.enable = mkDefault true;
     zen.enable = mkDefault false;
