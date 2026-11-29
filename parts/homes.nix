@@ -23,6 +23,7 @@ let
 in
 {
   flake.homeConfigurations = {
+    "cycad@Concorde" = mkHome "x86_64-linux" "Concorde" "cycad";
     "cycad@Radagast" = mkHome "x86_64-linux" "Radagast" "cycad";
     "cycad@Lenny" = mkHome "x86_64-linux" "Lenny" "cycad";
     "cycad@NixBerry" = mkHome "aarch64-linux" "NixBerry" "cycad";
