@@ -16,6 +16,7 @@ _: {
   };
 
   # Custom options
+  niri.enable = false;
   rbw.enable = true; # Bitwarden CLI
   umbriel.enable = true;
 

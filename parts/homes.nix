@@ -12,7 +12,6 @@ let
         inherit pkgs;
         extraSpecialArgs = { inherit inputs username; };
         modules = [
-          # { nixpkgs.pkgs = pkgs; }
           { nix.package = pkgs.nix; }
           ../hosts/${hostname}.nix
           ../homeModules

@@ -18,6 +18,7 @@ in
 
   config = mkIf cfg.enable {
     catppuccin = {
+      autoEnable = true;
       accent = "sapphire";
       cache.enable = true;
       enable = true;

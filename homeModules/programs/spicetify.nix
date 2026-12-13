@@ -20,7 +20,7 @@
   config = lib.mkIf config.spicetify.enable {
     programs.spicetify =
       let
-        spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.system};
+        spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
       in
       {
         enable = true;
@@ -32,10 +32,12 @@
           history
           playNext
           powerBar
-          shuffle # shuffle+ (special characters are sanitized out of extension names)
+          shuffle
         ];
         theme = spicePkgs.themes.catppuccin;
         colorScheme = "mocha";
       };
+    # nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [ "spotify" ];
+    nixpkgs.config.allowUnfree = true;
   };
 }

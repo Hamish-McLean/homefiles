@@ -21,6 +21,7 @@
         use ${./sesh.nu} *
         use ${./noctalia2nix.nu} *
       '';
+      loadSessionVariables = true;
       plugins = with pkgs.nushellPlugins; [
         # dbus # broken
         gstat

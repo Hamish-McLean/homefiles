@@ -50,7 +50,6 @@
             # hoverControls = true; # Option does not exist. Has this been replaced?
             # useSpotifyUris = true; # ditto
           };
-          youtubeAdblock.enable = true;
         };
       };
       discord = {
@@ -59,5 +58,6 @@
       };
       vesktop.enable = true;
     };
+    # nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [ "discord" ];
   };
 }

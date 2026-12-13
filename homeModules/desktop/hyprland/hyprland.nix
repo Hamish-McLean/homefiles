@@ -116,11 +116,14 @@ in
         pkgs.pavucontrol
       ];
 
-      home.pointerCursor.hyprcursor = {
-        enable = true;
-        size = lib.mkForce 30;
-      };
-      home.sessionVariables.HYPRCURSOR_SIZE = lib.mkForce 30;
+      # home.pointerCursor = {
+      #   enable = true;
+      #   hyprcursor = {
+      #     enable = true;
+      #     size = lib.mkForce 30;
+      #   };
+      # };
+      # home.sessionVariables.HYPRCURSOR_SIZE = lib.mkForce 30;
 
       wayland.windowManager.hyprland = {
         enable = true;
