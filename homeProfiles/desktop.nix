@@ -35,6 +35,7 @@ in
 
     # Programs
     feh.enable = mkDefault true;
+    firefox.enable = mkDefault true;
     flatpak.enable = mkDefault false;
     freetube.enable = mkDefault true;
     ghostty.enable = mkDefault true;
