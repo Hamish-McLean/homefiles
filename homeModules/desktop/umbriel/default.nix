@@ -4,6 +4,9 @@
   lib,
   ...
 }:
+let
+  colours = config.custom.homeModules.core.catppuccin.colours;
+in
 {
   imports = [ inputs.umbriel.homeModules.default ];
 
@@ -16,6 +19,27 @@
       enable = true;
       settings = {
         # appearance
+        colors = {
+          accent_primary = colours.accent.hex;
+          accent_secondary = colours.green.hex;
+          backdrop = colours.crust.hex;
+          background = colours.mantle.hex;
+          border = {
+            focused = colours.accent.hex;
+            outer = colours.mantle.hex;
+            unfocused = colours.surface0.hex;
+          };
+          error = colours.red.hex;
+          insert_hint = colours.sky.hex;
+          overview = {
+            badge = colours.accent.hex;
+            workspace_background = colours.crust.hex;
+          };
+          shadow = colours.crust.hex;
+          text_muted = colours.subtext0.hex;
+          text_primary = colours.text.hex;
+          warning = colours.peach.hex;
+        };
         # environment = {};
         general = {
           autostart = [ "noctalia" ];
@@ -45,6 +69,7 @@
         };
         output = {
           "DP-2" = {
+            focus_at_startup = true;
             hdr = "auto";
             position = [
               0
@@ -60,6 +85,20 @@
             transform = "270";
           };
         };
+        window_rule = [
+          {
+            match.app_id = "^firefox$";
+            border_color_focused = colours.peach.hex; # "#fab387";
+          }
+          {
+            match.app_id = "^Spotify$";
+            border_color_focused = colours.green.hex;
+          }
+          {
+            match.app_id = "^steam$";
+            border_color_focused = colours.blue.hex;
+          }
+        ];
         workspaces.back_and_forth = true;
       };
     };
