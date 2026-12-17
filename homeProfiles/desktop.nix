@@ -27,20 +27,21 @@ in
     hyprland.enable = mkDefault false;
     luciole.enable = mkDefault true;
     mime-defaults.enable = mkDefault true;
-    niri.enable = mkDefault true;
+    niri.enable = mkDefault false;
     noctalia.enable = mkDefault true;
     plasma.enable = mkDefault false;
     qt_config.enable = mkDefault true;
-    walker.enable = mkDefault true;
+    umbriel.enable = mkDefault true;
+    walker.enable = mkDefault false;
 
     # Programs
     feh.enable = mkDefault true;
     firefox.enable = mkDefault true;
     flatpak.enable = mkDefault false;
     freetube.enable = mkDefault true;
-    ghostty.enable = mkDefault true;
+    ghostty.enable = mkDefault false;
     kitty.enable = mkDefault true;
-    librewolf.enable = mkDefault true;
+    librewolf.enable = mkDefault false;
     nixcord.enable = mkDefault true;
     obsidian.enable = mkDefault true;
     spicetify.enable = mkDefault true;
@@ -83,7 +84,7 @@ in
       impala # wifi tui
       inkscape
       karere # Whatsapp client
-      libreoffice-qt-fresh # QT version of libreoffice
+      libreoffice-qt # QT version of libreoffice
       moonlight-qt
       mosh # mobile shell (ssh replacement)
       nmgui # Network manager GUI
