@@ -17,7 +17,10 @@
     programs.firefoxpwa = {
       enable = true;
     };
-    catppuccin.firefox.accent = "peach";
+    catppuccin.firefox = {
+      accent = "peach";
+      force = true;
+    };
     nixpkgs.config.permittedInsecurePackages = [
       "firefox-esr-140-bin-unwrapped-140.17.0esr"
     ];
