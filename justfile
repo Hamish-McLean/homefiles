@@ -2,10 +2,6 @@
 default:
     @just --list
 
-# Build home-manager configuration
-build:
-    nh home build .
-
 # Check code-quality and validate flake evaluation
 check:
     statix check . --ignore ".direnv,result,result-*"
@@ -24,11 +20,22 @@ fmt:
 inspect:
   nix-inspect --expr 'builtins.getFlake "{{justfile_directory()}}"'
 
-# Switch to new home-manager configuration
-switch:
-    nh home switch .
-
 # Update all flake inputs and test evaluation
 update:
     nix flake update
     just check
+
+# Build home-manager configuration
+build:
+    nh home build .
+
+# Switch to new home-manager configuration
+switch:
+    nh home switch .
+
+# Deploy home-manager configuration to remote host
+deploy host:
+  @activation_pkg="$(nix build --no-link --print-out-paths -b "backup" \
+  ".#homeConfigurations.cycad@{{host}}.activationPackage")" && \
+  nix copy --to "ssh://{{host}}" "$activation_pkg" && \
+  ssh {{host}} "$activation_pkg/activate"
