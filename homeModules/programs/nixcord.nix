@@ -53,8 +53,11 @@
         };
       };
       discord = {
+        electron = {
+          enable = true;
+          clientMod = "equicord";
+        };
         # vencord.enable = true;
-        equicord.enable = true;
       };
       vesktop.enable = true;
     };
