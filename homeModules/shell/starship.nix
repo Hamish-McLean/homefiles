@@ -23,8 +23,7 @@
           impure_msg = "";
         };
         os = {
-          symbols.NixOS = "[  ](sapphire)";
-          # style = "sapphire";
+          style = "sapphire";
           disabled = false;
         };
         shell = {
