@@ -35,7 +35,7 @@ switch:
 
 # Deploy home-manager configuration to remote host
 deploy host:
-  @activation_pkg="$(nix build --no-link --print-out-paths -b "backup" \
+  @activation_pkg="$(nix build --no-link --print-out-paths \
   ".#homeConfigurations.cycad@{{host}}.activationPackage")" && \
   nix copy --to "ssh://{{host}}" "$activation_pkg" && \
   ssh {{host}} "$activation_pkg/activate"
