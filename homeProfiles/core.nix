@@ -62,6 +62,8 @@ in
     tealdeer.enable = mkDefault true;
     yazi.enable = mkDefault true;
 
+    programs.nix-search-tv.enable = true;
+
     home.packages = with pkgs; [
       cfspeedtest # cloudflare speedtest
       dust # disk utility
